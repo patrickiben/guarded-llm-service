@@ -2,8 +2,10 @@
 
 **A FastAPI microservice that serves the [`numguard`](https://github.com/patrickiben/numguard) guardrail over HTTP — the "ship it beyond the notebook" piece: Docker, CI, health checks, and Prometheus-style metrics.**
 
-![ci](https://github.com/patrickiben/guarded-llm-service/actions/workflows/ci.yml/badge.svg)
+[![Continuous integration](https://github.com/patrickiben/guarded-llm-service/actions/workflows/ci.yml/badge.svg)](https://github.com/patrickiben/guarded-llm-service/actions/workflows/ci.yml)
 &nbsp;·&nbsp; FastAPI · Docker · Python ≥ 3.9 · MIT
+
+[Start the service](#quickstart) · [Endpoints](#endpoints) · [Example request](#example) · [Tests](#tests--ci) · [Deployment](#deploy)
 
 `POST` a generated draft plus its allowed facts and get a deterministic pass/fail grounding verdict: recognized numeric values must match an allowed fact, listed banned phrases are caught, and required numeric fact values must be present. The guardrail itself (`app/guard.py`) and the metrics (`app/metrics.py`) are **pure standard library** — so they run and self-test with zero dependencies — and the FastAPI layer wraps them in a production-shaped service.
 
