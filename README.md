@@ -1,13 +1,15 @@
 # guarded-llm-service
 
-**A FastAPI microservice that serves the [`numguard`](https://github.com/patrickiben/numguard) guardrail over HTTP — the "ship it beyond the notebook" piece: Docker, CI, health checks, and Prometheus-style metrics.**
+**Send a draft and its source figures to `POST /evaluate`.** The example response identifies two invented numbers, a prohibited phrase and a required percentage the writer left out. Each finding gives a reviewer a specific value or phrase to investigate.
+
+This FastAPI service makes the [`numguard`](https://github.com/patrickiben/numguard) checks available over HTTP. Run it locally or in Docker, inspect a request and follow evaluation failures and latency through Prometheus metrics.
 
 [![Continuous integration](https://github.com/patrickiben/guarded-llm-service/actions/workflows/ci.yml/badge.svg)](https://github.com/patrickiben/guarded-llm-service/actions/workflows/ci.yml)
 &nbsp;·&nbsp; FastAPI · Docker · Python ≥ 3.9 · MIT
 
 [Start the service](#quickstart) · [Endpoints](#endpoints) · [Example request](#example) · [Tests](#tests--ci) · [Deployment](#deploy)
 
-`POST` a generated draft plus its allowed facts and get a deterministic pass/fail grounding verdict: recognized numeric values must match an allowed fact, listed banned phrases are caught, and required numeric fact values must be present. The guardrail itself (`app/guard.py`) and the metrics (`app/metrics.py`) are **pure standard library** — so they run and self-test with zero dependencies — and the FastAPI layer wraps them in a production-shaped service.
+The [API tests](tests/test_api.py) illustrate an important distinction. An invalid request returns HTTP 422. A valid request can return HTTP 200 with a draft that fails review. The checker in `app/guard.py` and the metrics in `app/metrics.py` use only the Python standard library.
 
 **Scope:** this checks numeric value membership, not units, sentence meaning, upstream truth or completeness. Spelled-out numbers and letter-led identifiers are outside its numeric grammar. A passing response requires human review. See the shared [numeric contract](NUMERIC_CONTRACT.md).
 
@@ -124,7 +126,7 @@ The image runs on any container host — Fly.io, Render, Google Cloud Run, AWS A
 
 ## Status & honesty note
 
-A **working proof-of-concept** that demonstrates production *shape* — containerized, health-checked, observable, CI-built — around a real, tested guardrail. It is not a hardened production service (in-memory metrics, no auth/rate-limiting yet). The point it proves: I ship beyond the notebook.
+This proof of concept includes a container, health checks, continuous integration and metrics. The metrics live in memory. The service lacks authentication and rate limiting. Keep those limits in mind when choosing where to run it.
 
 ## License
 
