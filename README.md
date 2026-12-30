@@ -107,7 +107,10 @@ The design deliberately keeps the **business logic dependency-free** so it has a
 
 ## Tests & CI
 
+Install the development dependencies from the repository root. They include pytest and HTTPX, which the API tests require.
+
 ```bash
+python -m pip install '.[dev]'
 python -m pytest -q  # core, API, numeric-contract and configuration regressions
 ```
 
